@@ -29,14 +29,14 @@ export default function AboutSection() {
           accentTitle="ME"
         />
 
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Left Column: Reference-2 Neon Red Halo Portrait + Vertical Outlined ABOUT ME */}
+        <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Column: Full-Height Glass Shatter Portrait + Vertical Outlined ABOUT ME */}
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-5"
+            className="flex lg:col-span-5"
           >
             <PortraitFrame variant="about" />
           </motion.div>

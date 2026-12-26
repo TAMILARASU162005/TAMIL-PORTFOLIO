@@ -1,70 +1,48 @@
 import { motion } from 'framer-motion';
 import profileImage from '../assets/profile-tamilarasu.jpg';
 
-export default function PortraitFrame({ variant = 'hero' }) {
-  if (variant === 'about') {
-    return (
-      <div className="relative mx-auto flex w-full max-w-[440px] items-center justify-center overflow-hidden py-8 px-2">
-        {/* Vertical hollow outlined ABOUT ME watermark */}
+function AboutPortrait() {
+  return (
+    <div className="relative mx-auto flex h-full min-h-[470px] w-full max-w-[460px] items-stretch gap-2 sm:min-h-[540px]">
+      {/* Tall Rectangular Portrait Box with Minimal Subtle Glow */}
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 0.6, ease: 'easeOut' }}
+        className="relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-[#FF1744]/25 bg-[#07070c] shadow-[0_14px_40px_rgba(0,0,0,0.7),0_0_24px_rgba(255,23,68,0.09)]"
+      >
+        {/* Minimal subtle ambient rim glow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-1/2 hidden -translate-y-1/2 select-none sm:block"
-        >
-          <span
-            className="block font-display text-6xl font-extrabold tracking-[0.2em] text-outline-white uppercase"
-            style={{ writingMode: 'vertical-rl' }}
-          >
-            ABOUT ME
-          </span>
-        </div>
-
-        {/* Outer cosmic red/purple atmospheric glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute h-64 w-64 rounded-full bg-gradient-to-tr from-[#FF1744]/35 via-[#FF1744]/15 to-[#8B5CF6]/25 blur-3xl sm:h-80 sm:w-80"
+          className="pointer-events-none absolute -inset-px rounded-2xl opacity-60 shadow-[inset_0_0_26px_rgba(255,23,68,0.1)]"
         />
 
-        {/* Signature Neon Red Circular Halo Ring */}
-        <div className="relative flex h-[270px] w-[270px] items-center justify-center sm:h-[340px] sm:w-[340px]">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 rounded-full border-2 border-[#FF1744] shadow-[0_0_38px_rgba(255,23,68,0.65),inset_0_0_32px_rgba(255,23,68,0.35)]"
-          />
-          <div
-            aria-hidden="true"
-            className="animate-orbit-slow absolute inset-2 rounded-full border border-dashed border-[#8B5CF6]/35"
+        {/* Real Portrait Photograph */}
+        <div className="relative h-full w-full flex-1">
+          <img
+            src={profileImage}
+            alt="Tamilarasu S — Full Stack Developer and AI Developer"
+            className="h-full w-full object-cover object-[50%_12%] contrast-[1.05] brightness-[0.95]"
           />
 
-          {/* Real Suit Portrait of Tamilarasu S */}
-          <div className="relative h-[242px] w-[242px] overflow-hidden rounded-full border border-white/10 bg-[#0d0d12] sm:h-[306px] sm:w-[306px]">
-            <img
-              src={profileImage}
-              alt="Tamilarasu S — Full Stack Developer and AI Developer"
-              className="h-full w-full scale-[1.06] object-cover object-[50%_15%] contrast-[1.08] brightness-[0.93]"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 shadow-[inset_0_0_38px_rgba(255,23,68,0.22)]"
-              style={{
-                background:
-                  'radial-gradient(circle at 50% 35%, transparent 32%, rgba(18, 8, 14, 0.54) 70%, rgba(5, 5, 5, 0.96) 97%)',
-              }}
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#050505] via-[#050505]/60 to-transparent"
-            />
-          </div>
+          {/* Subtle Dark Studio Edge Vignette & Bottom Fade */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse at 50% 34%, transparent 38%, rgba(12, 8, 14, 0.42) 74%, rgba(5, 5, 5, 0.88) 98%)',
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#050505] via-[#050505]/70 to-transparent"
+          />
         </div>
 
-        {/* Chamfered HUD Experience Badge */}
-        <motion.div
-          initial={{ opacity: 0, x: -16 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.15 }}
-          className="chamfer-card absolute bottom-1 left-2 z-10 border border-white/15 bg-[#0a0a0e]/95 px-5 py-3.5 shadow-[0_12px_32px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:left-0"
-        >
+        {/* Chamfered HUD Experience Badge inside bottom-left */}
+        <div className="chamfer-card absolute bottom-4 left-4 z-10 border border-white/15 bg-[#0a0a0e]/95 px-5 py-3.5 shadow-[0_12px_32px_rgba(0,0,0,0.85)] backdrop-blur-xl">
           <div className="font-display text-3xl font-extrabold leading-none text-[#FF1744]">
             5
           </div>
@@ -76,9 +54,28 @@ export default function PortraitFrame({ variant = 'hero' }) {
           <div className="mt-1.5 font-mono text-[9px] tracking-[0.14em] text-[#A1A1AA] uppercase">
             FULL STACK • AI • DATA
           </div>
-        </motion.div>
+        </div>
+      </motion.div>
+
+      {/* Vertical Outlined ABOUT ME placed cleanly outside the right photo border */}
+      <div
+        aria-hidden="true"
+        className="hidden shrink-0 items-center justify-center select-none sm:flex"
+      >
+        <span
+          className="block font-display text-5xl font-extrabold tracking-[0.2em] text-outline-white uppercase lg:text-6xl"
+          style={{ writingMode: 'vertical-rl' }}
+        >
+          ABOUT ME
+        </span>
       </div>
-    );
+    </div>
+  );
+}
+
+export default function PortraitFrame({ variant = 'hero' }) {
+  if (variant === 'about') {
+    return <AboutPortrait />;
   }
 
   // Hero Portrait Variant — Real Developer Photograph with Orbital Neon Ring
