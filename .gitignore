@@ -10,3 +10,4 @@ server/.env
 !.env.example
 !backend/.env.example
 *.local
+TAMIL-PORTFOLIO/

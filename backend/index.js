@@ -74,6 +74,17 @@ app.use((err, _req, res, _next) => {
   });
 });
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`TAMIL AI backend listening on http://localhost:${PORT}`);
+});
+
+server.on('error', (err) => {
+  if (err?.code === 'EADDRINUSE') {
+    console.error(
+      `[Backend Error] Port ${PORT} is already in use. Stop the existing server or change PORT in backend/.env.`
+    );
+    process.exit(1);
+  }
+  console.error('[Backend Error]', err?.message || err);
+  process.exit(1);
 });
