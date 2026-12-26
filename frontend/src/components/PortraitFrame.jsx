@@ -81,7 +81,7 @@ export default function PortraitFrame({ variant = 'hero' }) {
     );
   }
 
-  // Hero Portrait Variant — 3D Cartoon Miniature Developer Avatar
+  // Hero Portrait Variant — Real Developer Photograph with Orbital Neon Ring
   return (
     <div className="relative mx-auto flex w-full max-w-[430px] items-center justify-center overflow-hidden py-8 px-2">
       {/* Animated cosmic red & purple corona behind portrait */}
@@ -108,20 +108,24 @@ export default function PortraitFrame({ variant = 'hero' }) {
           <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#8B5CF6] shadow-[0_0_12px_#8B5CF6]" />
         </div>
 
-        {/* Glowing neon ring container with 3D Cartoon Avatar */}
-        <div className="relative h-[244px] w-[244px] overflow-hidden rounded-full border-2 border-[#FF1744]/80 bg-[#08070d] shadow-[0_0_45px_rgba(255,23,68,0.38),0_0_85px_rgba(139,92,246,0.24)] sm:h-[314px] sm:w-[314px]">
+        {/* Glowing neon ring container with Real Portrait */}
+        <div className="relative h-[244px] w-[244px] overflow-hidden rounded-full border-2 border-[#FF1744]/80 bg-[#0a0a0f] shadow-[0_0_45px_rgba(255,23,68,0.38),0_0_85px_rgba(139,92,246,0.24)] sm:h-[314px] sm:w-[314px]">
           <img
-            src="/images/tamil-avatar.png"
-            alt="Tamilarasu S — 3D Cartoon Miniature Avatar"
-            className="h-full w-full scale-[1.03] object-cover object-[50%_20%]"
+            src={profileImage}
+            alt="Tamilarasu S — Portrait"
+            className="h-full w-full scale-[1.06] object-cover object-[50%_15%] contrast-[1.08] brightness-[0.94]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 shadow-[inset_0_0_32px_rgba(139,92,246,0.28)]"
+            className="pointer-events-none absolute inset-0 shadow-[inset_0_0_38px_rgba(255,23,68,0.2)]"
             style={{
               background:
-                'radial-gradient(circle at 50% 44%, transparent 58%, rgba(5, 5, 5, 0.52) 96%)',
+                'radial-gradient(circle at 50% 35%, transparent 34%, rgba(16, 10, 18, 0.52) 72%, rgba(5, 5, 5, 0.95) 97%)',
             }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#050505] via-[#050505]/45 to-transparent"
           />
         </div>
 
