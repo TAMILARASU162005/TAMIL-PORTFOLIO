@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-void: #050505;
+    --bg-surface: #101014;
+    --accent-red: #FF1744;
+    --accent-purple: #8B5CF6;
+    --text-primary: #FFFFFF;
+    --text-secondary: #A1A1AA;
+  }
+
+  html {
+    background-color: #050505;
+    color: #FFFFFF;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: #050505;
+    color: #FFFFFF;
+    overflow-x: clip;
+  }
+
+  /* Custom futuristic scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #FF1744 0%, #8B5CF6 100%);
+    border-radius: 9999px;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: rgba(16, 16, 20, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-panel-hover {
+    transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+  }
+
+  .glass-panel-hover:hover {
+    border-color: rgba(255, 23, 68, 0.4);
+    box-shadow: 0 0 32px rgba(255, 23, 68, 0.14), 0 16px 40px rgba(0, 0, 0, 0.55);
+  }
+
+  .spotlight-card {
+    position: relative;
+  }
+
+  .spotlight-card::before {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+      340px circle at var(--gx, 50%) var(--gy, 50%),
+      rgba(255, 23, 68, 0.12),
+      rgba(139, 92, 246, 0.05) 45%,
+      transparent 75%
+    );
+  }
+
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+
+  .text-outline-white {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
+  }
+
+  .text-outline-red {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 23, 68, 0.28);
+  }
+
+  .cyber-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .chamfer-card {
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  }
+
+  .chamfer-tl-br {
+    clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  }
+}
+
+@keyframes scanPulse {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-scan-bar {
+  animation: scanPulse 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes orbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbitSlow 28s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitSlow 38s linear infinite reverse;
+}

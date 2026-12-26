@@ -1,0 +1,63 @@
+export const PROJECTS = [
+  {
+    id: 'screensense-3d',
+    code: 'PRJ.01',
+    title: 'ScreenSense 3D',
+    subtitle: 'Cinema Operating System and BI Analytics Platform',
+    description:
+      'Three-portal cinema operating system featuring an interactive 3D auditorium simulator, 96-seat occupancy visualization, heatmaps, box office forecasting, and price elasticity analysis.',
+    technologies: ['Python', 'Streamlit', 'Plotly', 'Pandas', 'NumPy'],
+    features: [
+      'Three-portal cinema platform',
+      '3D auditorium simulator',
+      '96-seat visualization',
+      'Occupancy heatmaps',
+      'Box office forecasting',
+      'Price elasticity analysis',
+    ],
+    liveDemo: 'https://screensense-3d-mmqht5cxlrzbwvybh8o85y.streamlit.app/',
+    githubProfileUrl: 'https://github.com/TAMILARASU162005',
+    visualType: 'screensense',
+    accent: 'red',
+  },
+  {
+    id: 'servicesnap-ai',
+    code: 'PRJ.02',
+    title: 'ServiceSnap AI',
+    subtitle: 'AI-Powered Service and Operations Platform',
+    description:
+      'Full-stack service operations platform combining structured service request workflows, AI-powered diagnostics, asynchronous REST endpoints, live status updates, and secure ticket submissions.',
+    technologies: ['React', 'JavaScript', 'Python/Node.js', 'REST APIs'],
+    features: [
+      'Service request management',
+      'AI-powered diagnostics',
+      'Asynchronous REST endpoints',
+      'Live status updates',
+      'Secure ticket submissions',
+    ],
+    liveDemo: 'https://servicesnap-ai-frontend.vercel.app/',
+    githubProfileUrl: 'https://github.com/TAMILARASU162005',
+    visualType: 'servicesnap',
+    accent: 'purple',
+  },
+  {
+    id: 'ev-population-analysis',
+    code: 'PRJ.03',
+    title: 'Electric Vehicle Population Data Analysis',
+    subtitle: 'EV Adoption, Regional & Category BI Intelligence',
+    description:
+      'Comprehensive exploratory data cleaning and analytical reporting pipeline examining electric vehicle adoption patterns, regional distribution, and vehicle categories through interactive Power BI dashboards.',
+    technologies: ['Python', 'Pandas', 'Power BI', 'Excel'],
+    features: [
+      'EV adoption analysis',
+      'Regional analysis',
+      'Vehicle category analysis',
+      'Interactive Power BI dashboards',
+      'Data cleaning and visualization',
+    ],
+    liveDemo: null,
+    githubProfileUrl: 'https://github.com/TAMILARASU162005',
+    visualType: 'ev-analytics',
+    accent: 'red',
+  },
+];
