@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Bell, Image, Radio, Activity, Database, RefreshCw } from 'lucide-react';
+import { Bell, Image, Radio, Activity, Database, RefreshCw, Bot, Smartphone, Send } from 'lucide-react';
 
 const ROWS = ['A', 'B', 'C', 'D', 'E', 'F'];
 const COLS = Array.from({ length: 12 }, (_, idx) => idx + 1);
@@ -150,7 +150,67 @@ function NimmiVisual() {
   );
 }
 
+function PortfolioVisual() {
+  const [activeModule, setActiveModule] = useState(0);
+
+  const modules = [
+    { label: 'Installable PWA', code: 'SW + Manifest', icon: Smartphone },
+    { label: 'TAMIL AI Assistant', code: 'Render Express', icon: Bot },
+    { label: 'Web3Forms Inquiry', code: 'Serverless POST', icon: Send },
+  ];
+
+  return (
+    <div className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#07070b] p-4">
+      <div className="flex items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.16em] text-[#FF1744] uppercase">
+          <Bot className="h-3.5 w-3.5" />
+          TAMIL-PORTFOLIO // PWA
+        </span>
+        <span className="inline-flex items-center gap-1 rounded-full border border-[#FF1744]/40 bg-[#FF1744]/10 px-2 py-0.5 font-mono text-[9px] text-white">
+          <Radio className="h-2.5 w-2.5 animate-pulse text-[#FF1744]" />
+          LIVE APP
+        </span>
+      </div>
+
+      <div className="my-3 space-y-2">
+        {modules.map((mod, idx) => {
+          const isActive = idx === activeModule;
+          const ModIcon = mod.icon;
+          return (
+            <button
+              key={mod.label}
+              type="button"
+              onClick={() => setActiveModule(idx)}
+              className={`flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left transition-all ${
+                isActive
+                  ? 'border-[#FF1744]/60 bg-[#FF1744]/15 text-white shadow-[0_0_16px_rgba(255,23,68,0.2)]'
+                  : 'border-white/[0.07] bg-[#101014]/80 text-[#A1A1AA] hover:border-white/20'
+              }`}
+            >
+              <div className="flex min-w-0 items-center gap-2">
+                <ModIcon
+                  className={`h-3.5 w-3.5 shrink-0 ${isActive ? 'text-[#FF1744]' : 'text-white/40'}`}
+                />
+                <span className="truncate text-xs font-semibold">{mod.label}</span>
+              </div>
+              <span className="shrink-0 pl-2 font-mono text-[9px] text-[#A1A1AA] sm:text-[10px]">
+                {mod.code}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="flex items-center justify-between border-t border-white/[0.08] pt-2.5 font-mono text-[10px] text-[#A1A1AA]">
+        <span>TS MONOGRAM // STANDALONE</span>
+        <span className="text-[#8B5CF6]">VERCEL + RENDER</span>
+      </div>
+    </div>
+  );
+}
+
 export default function ProjectVisual({ visualType }) {
   if (visualType === 'careseat') return <CareSeatVisual />;
+  if (visualType === 'portfolio') return <PortfolioVisual />;
   return <NimmiVisual />;
 }

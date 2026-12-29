@@ -20,7 +20,7 @@ export default function ProjectsSection() {
           subtitle="Production-oriented applications and analytical platforms combining interactive frontend visualizations, AI diagnostics, and data engineering."
         />
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
           {PROJECTS.map((project, idx) => {
             const isRed = project.accent === 'red';
             return (

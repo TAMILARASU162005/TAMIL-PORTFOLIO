@@ -40,4 +40,32 @@ export const PROJECTS = [
     visualType: 'nimmi',
     accent: 'purple',
   },
+  {
+    id: 'tamil-portfolio',
+    code: 'PRJ.03',
+    title: 'TAMIL-PORTFOLIO – Full Stack Developer Portfolio & AI Assistant',
+    subtitle: 'Installable PWA Portfolio & Express-Powered AI Assistant',
+    description:
+      'A responsive dark-mode developer portfolio built as an installable Progressive Web App (PWA) with a native mobile bottom navigation bar, an integrated Express-powered AI portfolio assistant (TAMIL AI), and serverless email inquiry delivery via Web3Forms.',
+    technologies: [
+      'React',
+      'Vite',
+      'Tailwind CSS',
+      'Node.js',
+      'Express',
+      'Web3Forms API',
+      'PWA',
+      'Vercel',
+      'Render',
+    ],
+    features: [
+      'Mobile-first PWA with custom app icons, service worker, and glassmorphism UI.',
+      'Integrated AI chatbot backend deployed on Render to answer recruiter queries about skills, experience, and projects.',
+      'Serverless contact form using Web3Forms API plus direct phone, email, and resume download actions.',
+    ],
+    liveDemo: 'https://tamil-portfolio-gules.vercel.app',
+    githubProfileUrl: 'https://github.com/TAMILARASU162005',
+    visualType: 'portfolio',
+    accent: 'red',
+  },
 ];
