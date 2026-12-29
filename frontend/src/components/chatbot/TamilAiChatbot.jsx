@@ -19,6 +19,12 @@ import ChatHistoryDrawer from './ChatHistoryDrawer';
 
 const STORAGE_KEY = 'tamil_ai_chat_sessions_v1';
 
+function buildApiUrl(base, endpoint) {
+  const cleanBase = (base || '').replace(/\/+$/, '');
+  const cleanEndpoint = `/${String(endpoint || '').replace(/^\/+/, '')}`;
+  return `${cleanBase}${cleanEndpoint}`;
+}
+
 function createTimestamp() {
   return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 }
@@ -79,58 +85,49 @@ export default function TamilAiChatbot({ isOpen: controlledOpen, onOpenChange })
   }, [sessions]);
 
   const checkHealth = async () => {
-    const candidates = [CHATBOT_CONFIG.apiBaseUrl];
-    if (
-      !CHATBOT_CONFIG.apiBaseUrl &&
-      typeof window !== 'undefined' &&
-      ['localhost', '127.0.0.1'].includes(window.location.hostname)
-    ) {
-      candidates.push('http://127.0.0.1:5000');
-    }
+    const base = CHATBOT_CONFIG.apiBaseUrl;
 
-    for (const base of candidates) {
-      try {
-        const res = await fetch(`${base}/api/health`);
-        if (!res.ok) continue;
-        const data = await res.json();
-        setResolvedApiBase(base);
+    try {
+      const res = await fetch(buildApiUrl(base, '/api/health'));
+      if (!res.ok) throw new Error('Health check failed');
+      const data = await res.json();
+      setResolvedApiBase(base);
 
-        if (!data.hasApiKey) {
-          setBackendStatus({
-            online: true,
-            configured: false,
-            label: 'Free Key Ready',
-            reason:
-              'Backend is online on port 5000! Paste a FREE Groq key (console.groq.com/keys) or Gemini key (aistudio.google.com/apikey) into backend/.env and click Retry Connection.',
-          });
-        } else if (!data.hasModel) {
-          setBackendStatus({
-            online: true,
-            configured: false,
-            label: 'Set Model',
-            reason:
-              'Express backend is connected on port 5000, but OPENAI_MODEL in backend/.env is missing.',
-          });
-        } else {
-          setBackendStatus({
-            online: true,
-            configured: true,
-            label: data.provider === 'Free AI' ? 'Online • Free AI' : `Online • ${data.model}`,
-            reason: null,
-          });
-        }
-        return;
-      } catch {
-        // try next candidate
+      if (!data.hasApiKey) {
+        setBackendStatus({
+          online: true,
+          configured: false,
+          label: 'Unavailable',
+          reason:
+            'AI Assistant is waking up or temporarily unavailable. Please try again in a few seconds.',
+        });
+      } else if (!data.hasModel) {
+        setBackendStatus({
+          online: true,
+          configured: false,
+          label: 'Unavailable',
+          reason:
+            'AI Assistant is waking up or temporarily unavailable. Please try again in a few seconds.',
+        });
+      } else {
+        setBackendStatus({
+          online: true,
+          configured: true,
+          label: data.provider === 'Free AI' ? 'Online • Free AI' : `Online • ${data.model}`,
+          reason: null,
+        });
       }
+      return;
+    } catch {
+      // Backend waking up or unreachable
     }
 
     setBackendStatus({
       online: false,
       configured: false,
-      label: 'Backend Offline',
+      label: 'Waking Up',
       reason:
-        'Unable to reach the Express AI server on port 5000. Run "npm run dev" (starts both frontend and backend) or "npm run backend".',
+        'AI Assistant is waking up or temporarily unavailable. Please try again in a few seconds.',
     });
   };
 
@@ -226,7 +223,7 @@ export default function TamilAiChatbot({ isOpen: controlledOpen, onOpenChange })
     abortRef.current = controller;
 
     try {
-      const response = await fetch(`${resolvedApiBase}/api/chat`, {
+      const response = await fetch(buildApiUrl(resolvedApiBase, '/api/chat'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: historyForApi, stream: true }),
@@ -294,7 +291,7 @@ export default function TamilAiChatbot({ isOpen: controlledOpen, onOpenChange })
 
       const fallbackMessage =
         err.message === 'Failed to fetch'
-          ? 'Could not reach the backend server at /api/chat. Ensure the Express server is running (npm run backend) and OPENAI_API_KEY is configured in backend/.env.'
+          ? 'AI Assistant is waking up or temporarily unavailable. Please try again in a few seconds.'
           : err.message || 'Unable to connect to TAMIL AI right now.';
 
       updateActiveMessages((msgs) =>

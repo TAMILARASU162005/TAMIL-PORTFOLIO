@@ -1,8 +1,12 @@
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || 'http://localhost:5000'
+).replace(/\/+$/, '');
+
 export const CHATBOT_CONFIG = {
   assistantName: 'TAMIL AI',
   assistantRole: 'Personal AI Portfolio Assistant',
   avatarPath: '/images/tamil-avatar.png',
-  apiBaseUrl: import.meta.env.VITE_API_BASE_URL || '',
+  apiBaseUrl: API_BASE_URL,
   maxMessageLength: 1200,
   welcomeTitle: 'Smart Help, Instantly for You',
   welcomeSubtitle:

@@ -15,13 +15,21 @@ dotenv.config({ path: path.join(__dirname, '.env') });
 const app = express();
 const PORT = Number(process.env.PORT) || 5000;
 
-const allowedOrigins = (
-  process.env.ALLOWED_ORIGIN ||
-  'http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173'
-)
+const defaultAllowedOrigins = [
+  'https://tamil-portfolio-gules.vercel.app',
+  'https://tamil-portfolio-1bl4rufke-tamil-f010.vercel.app',
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'http://localhost:4173',
+  'http://127.0.0.1:4173',
+];
+
+const envAllowedOrigins = (process.env.ALLOWED_ORIGIN || '')
   .split(',')
-  .map((o) => o.trim())
+  .map((o) => o.trim().replace(/\/+$/, ''))
   .filter(Boolean);
+
+const allowedOrigins = Array.from(new Set([...defaultAllowedOrigins, ...envAllowedOrigins]));
 
 const localOriginPattern =
   /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\]|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3})(:\d+)?$/;
@@ -34,12 +42,13 @@ app.use(
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin) || localOriginPattern.test(origin)) {
+      const normalized = origin ? origin.replace(/\/+$/, '') : origin;
+      if (!normalized || allowedOrigins.includes(normalized) || localOriginPattern.test(normalized)) {
         return callback(null, true);
       }
       return callback(new Error('Origin not allowed by CORS'));
     },
-    methods: ['GET', 'POST'],
+    methods: ['GET', 'POST', 'OPTIONS'],
   })
 );
 
