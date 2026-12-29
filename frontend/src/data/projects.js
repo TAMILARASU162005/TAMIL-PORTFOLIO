@@ -43,10 +43,10 @@ export const PROJECTS = [
   {
     id: 'tamil-portfolio',
     code: 'PRJ.03',
-    title: 'TAMIL-PORTFOLIO – Full Stack Developer Portfolio & AI Assistant',
-    subtitle: 'Installable PWA Portfolio & Express-Powered AI Assistant',
+    title: 'TAMIL-PORTFOLIO',
+    subtitle: 'Full Stack Developer Portfolio & AI Assistant',
     description:
-      'A responsive dark-mode developer portfolio built as an installable Progressive Web App (PWA) with a native mobile bottom navigation bar, an integrated Express-powered AI portfolio assistant (TAMIL AI), and serverless email inquiry delivery via Web3Forms.',
+      'Responsive dark-mode developer portfolio built as an installable Progressive Web App (PWA) with a native mobile bottom navigation bar, an integrated Express-powered AI portfolio assistant (TAMIL AI), and serverless email inquiry delivery via Web3Forms.',
     technologies: [
       'React',
       'Vite',
