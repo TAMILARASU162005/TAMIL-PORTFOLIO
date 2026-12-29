@@ -46,12 +46,12 @@ export default function ResumeModal({ isOpen, onClose }) {
                 </h3>
               </div>
 
-              <div className="flex items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
                 <a
                   href={PROFILE.resumePath}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#101014] px-3 py-2 text-xs font-semibold text-white transition-colors hover:border-[#8B5CF6]"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/15 bg-[#101014] px-3 py-2 text-xs font-semibold text-white transition-colors hover:border-[#8B5CF6]"
                 >
                   <ExternalLink className="h-3.5 w-3.5 text-[#8B5CF6]" />
                   <span>Open PDF</span>
@@ -59,7 +59,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                 <a
                   href={PROFILE.resumePath}
                   download={PROFILE.resumeFileName}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#FF1744] to-[#8B5CF6] px-4 py-2 text-xs font-semibold text-white shadow-[0_0_20px_rgba(255,23,68,0.3)] transition-transform hover:scale-[1.02]"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#FF1744] to-[#8B5CF6] px-4 py-2 text-xs font-semibold text-white shadow-[0_0_20px_rgba(255,23,68,0.3)] transition-transform hover:scale-[1.02]"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>Download PDF</span>

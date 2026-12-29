@@ -60,20 +60,20 @@ export default function Navbar({ onOpenPalette, onOpenResume }) {
         <a
           href="#hero"
           onClick={(e) => handleLinkClick(e, '#hero')}
-          className="group flex items-center gap-3 focus:outline-none"
+          className="group flex min-w-0 items-center gap-2 sm:gap-3 focus:outline-none"
         >
-          <span className="relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[#FF1744]/60 bg-[#101014] shadow-[0_0_18px_rgba(255,23,68,0.28)] transition-transform duration-300 group-hover:scale-105">
+          <span className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-full border border-[#FF1744]/60 bg-[#101014] shadow-[0_0_18px_rgba(255,23,68,0.28)] transition-transform duration-300 group-hover:scale-105 sm:h-10 sm:w-10">
             <img
               src="/images/tamil-avatar.png"
               alt="Tamilarasu S 3D Cartoon Avatar"
               className="h-full w-full scale-[1.08] object-cover object-[50%_18%]"
             />
           </span>
-          <div className="flex flex-col">
-            <span className="font-display text-sm font-bold tracking-[0.22em] text-white uppercase">
+          <div className="flex min-w-0 flex-col">
+            <span className="truncate font-display text-xs font-bold tracking-[0.14em] text-white uppercase sm:text-sm sm:tracking-[0.22em]">
               TAMILARASU <span className="text-[#FF1744]">S</span>
             </span>
-            <span className="font-mono text-[10px] tracking-[0.18em] text-[#A1A1AA] uppercase">
+            <span className="truncate font-mono text-[9px] tracking-[0.14em] text-[#A1A1AA] uppercase sm:text-[10px] sm:tracking-[0.18em]">
               /// 2026 PORTFOLIO
             </span>
           </div>
@@ -108,8 +108,8 @@ export default function Navbar({ onOpenPalette, onOpenResume }) {
           })}
         </nav>
 
-        {/* Right Command Palette + Resume CTA + Mobile Menu Toggle */}
-        <div className="flex items-center gap-2.5">
+        {/* Right Command Palette + Resume CTA + Mobile Compact Download */}
+        <div className="flex shrink-0 items-center gap-2.5">
           <button
             type="button"
             onClick={onOpenPalette}
@@ -121,10 +121,20 @@ export default function Navbar({ onOpenPalette, onOpenResume }) {
             <span>Ctrl K</span>
           </button>
 
+          <a
+            href={PROFILE.resumePath}
+            download={PROFILE.resumeFileName}
+            aria-label="Download Resume"
+            className="inline-flex md:hidden min-h-[40px] items-center gap-1.5 rounded-lg border border-[#FF1744]/45 bg-[#FF1744]/10 px-3 py-2 text-[11px] font-semibold tracking-wider text-white uppercase transition-all active:scale-95 hover:border-[#FF1744] hover:bg-[#FF1744]/20"
+          >
+            <Download className="h-3.5 w-3.5 text-[#FF1744]" />
+            <span>Resume</span>
+          </a>
+
           <button
             type="button"
             onClick={onOpenResume}
-            className="hidden sm:inline-flex items-center gap-2 rounded-lg border border-[#FF1744]/45 bg-[#FF1744]/10 px-3.5 py-2 text-xs font-semibold tracking-wider text-white uppercase transition-all hover:border-[#FF1744] hover:bg-[#FF1744]/20 hover:shadow-[0_0_20px_rgba(255,23,68,0.3)]"
+            className="hidden md:inline-flex items-center gap-2 rounded-lg border border-[#FF1744]/45 bg-[#FF1744]/10 px-3.5 py-2 text-xs font-semibold tracking-wider text-white uppercase transition-all hover:border-[#FF1744] hover:bg-[#FF1744]/20 hover:shadow-[0_0_20px_rgba(255,23,68,0.3)]"
           >
             <Download className="h-3.5 w-3.5 text-[#FF1744]" />
             <span>Resume</span>
@@ -135,7 +145,7 @@ export default function Navbar({ onOpenPalette, onOpenResume }) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#101014]/90 text-white transition-colors hover:border-[#FF1744]/50"
+            className="hidden md:inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#101014]/90 text-white transition-colors hover:border-[#FF1744]/50"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -150,7 +160,7 @@ export default function Navbar({ onOpenPalette, onOpenResume }) {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="lg:hidden overflow-hidden border-b border-white/10 bg-[#050505]/95 backdrop-blur-2xl"
+            className="lg:hidden max-h-[calc(100vh-4.5rem)] overflow-y-auto border-b border-white/10 bg-[#050505]/95 backdrop-blur-2xl"
           >
             <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4">
               {NAV_ITEMS.map((item) => {
@@ -160,7 +170,7 @@ export default function Navbar({ onOpenPalette, onOpenResume }) {
                     key={item.href}
                     href={item.href}
                     onClick={(e) => handleLinkClick(e, item.href)}
-                    className={`flex items-center justify-between rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
+                    className={`flex min-h-[44px] items-center justify-between rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
                       isActive
                         ? 'border border-[#FF1744]/35 bg-[#FF1744]/10 text-white'
                         : 'text-[#A1A1AA] hover:bg-white/[0.04] hover:text-white'
@@ -175,7 +185,7 @@ export default function Navbar({ onOpenPalette, onOpenResume }) {
                 href={PROFILE.resumePath}
                 download={PROFILE.resumeFileName}
                 onClick={() => setMobileOpen(false)}
-                className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#FF1744] to-[#8B5CF6] px-4 py-3 text-sm font-semibold text-white"
+                className="mt-2 flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#FF1744] to-[#8B5CF6] px-4 py-3 text-sm font-semibold text-white"
               >
                 <Download className="h-4 w-4" />
                 <span>Download Resume</span>

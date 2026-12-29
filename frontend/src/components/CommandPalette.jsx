@@ -176,7 +176,7 @@ export default function CommandPalette({ isOpen, onClose, onOpenResume, onOpenCh
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[70] flex items-start justify-center bg-black/75 px-4 pt-20 backdrop-blur-md sm:pt-28"
+          className="fixed inset-0 z-[70] flex items-start justify-center bg-black/75 px-4 pt-12 backdrop-blur-md sm:pt-28"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: -12 }}
@@ -199,7 +199,7 @@ export default function CommandPalette({ isOpen, onClose, onOpenResume, onOpenCh
                 }}
                 placeholder="Type a command or search sections (e.g. projects, resume, email)..."
                 aria-label="Command palette search"
-                className="w-full bg-transparent text-sm text-white placeholder-[#A1A1AA]/60 outline-none"
+                className="w-full bg-transparent text-base text-white placeholder-[#A1A1AA]/60 outline-none sm:text-sm"
               />
               {copiedLabel && (
                 <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-400">

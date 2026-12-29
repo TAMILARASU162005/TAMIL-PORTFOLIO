@@ -3,7 +3,7 @@ import profileImage from '../assets/profile-tamilarasu.jpg';
 
 function AboutPortrait() {
   return (
-    <div className="relative mx-auto flex h-full min-h-[470px] w-full max-w-[460px] items-stretch gap-2 sm:min-h-[540px]">
+    <div className="relative mx-auto flex h-full min-h-[360px] w-full max-w-[460px] items-stretch gap-2 sm:min-h-[540px]">
       {/* Tall Rectangular Portrait Box with Minimal Subtle Glow */}
       <motion.div
         initial={{ opacity: 0, y: 14 }}
@@ -80,17 +80,17 @@ export default function PortraitFrame({ variant = 'hero' }) {
 
   // Hero Portrait Variant — Real Developer Photograph with Orbital Neon Ring
   return (
-    <div className="relative mx-auto flex w-full max-w-[430px] items-center justify-center overflow-hidden py-8 px-2">
+    <div className="relative mx-auto flex w-full max-w-[430px] items-center justify-center overflow-hidden py-10 px-4 sm:py-8 sm:px-2">
       {/* Animated cosmic red & purple corona behind portrait */}
       <motion.div
         animate={{ scale: [1, 1.07, 1], opacity: [0.65, 0.9, 0.65] }}
         transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
         aria-hidden="true"
-        className="pointer-events-none absolute h-72 w-72 rounded-full bg-gradient-to-tr from-[#FF1744]/35 via-[#8B5CF6]/25 to-[#FF1744]/20 blur-3xl sm:h-[360px] sm:w-[360px]"
+        className="pointer-events-none absolute h-60 w-60 rounded-full bg-gradient-to-tr from-[#FF1744]/35 via-[#8B5CF6]/25 to-[#FF1744]/20 blur-3xl sm:h-[360px] sm:w-[360px]"
       />
 
       {/* Orbital Rings */}
-      <div className="relative flex h-[280px] w-[280px] items-center justify-center sm:h-[360px] sm:w-[360px]">
+      <div className="relative flex h-[240px] w-[240px] items-center justify-center sm:h-[360px] sm:w-[360px]">
         <div
           aria-hidden="true"
           className="animate-orbit-slow absolute inset-0 rounded-full border border-[#FF1744]/35"
@@ -106,7 +106,7 @@ export default function PortraitFrame({ variant = 'hero' }) {
         </div>
 
         {/* Glowing neon ring container with Real Portrait */}
-        <div className="relative h-[244px] w-[244px] overflow-hidden rounded-full border-2 border-[#FF1744]/80 bg-[#0a0a0f] shadow-[0_0_45px_rgba(255,23,68,0.38),0_0_85px_rgba(139,92,246,0.24)] sm:h-[314px] sm:w-[314px]">
+        <div className="relative h-[208px] w-[208px] overflow-hidden rounded-full border-2 border-[#FF1744]/80 bg-[#0a0a0f] shadow-[0_0_45px_rgba(255,23,68,0.38),0_0_85px_rgba(139,92,246,0.24)] sm:h-[314px] sm:w-[314px]">
           <img
             src={profileImage}
             alt="Tamilarasu S — Portrait"

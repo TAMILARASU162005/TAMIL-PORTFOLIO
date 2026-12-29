@@ -320,7 +320,7 @@ export default function TamilAiChatbot({ isOpen: controlledOpen, onOpenChange })
   const hasMessages = activeSession.messages.length > 0;
 
   return (
-    <div className="fixed bottom-4 right-4 z-[80] sm:bottom-6 sm:right-6">
+    <div className="fixed bottom-20 right-4 z-[80] md:bottom-6 md:right-6">
       {/* Expandable Futuristic Chat Window */}
       <AnimatePresence>
         {isOpen && (
@@ -332,8 +332,8 @@ export default function TamilAiChatbot({ isOpen: controlledOpen, onOpenChange })
             transition={{ duration: 0.24, ease: 'easeOut' }}
             className={`relative mb-3 flex flex-col overflow-hidden rounded-3xl border border-[#8B5CF6]/40 bg-[#050508]/95 shadow-[0_24px_80px_rgba(0,0,0,0.88),0_0_45px_rgba(139,92,246,0.18)] backdrop-blur-2xl ${
               isExpanded
-                ? 'h-[85vh] w-[calc(100vw-2rem)] sm:h-[650px] sm:w-[540px]'
-                : 'h-[78vh] max-h-[600px] w-[calc(100vw-2rem)] sm:w-[410px]'
+                ? 'h-[72dvh] max-h-[85vh] w-[calc(100vw-2rem)] sm:h-[650px] sm:w-[540px]'
+                : 'h-[66dvh] max-h-[600px] w-[calc(100vw-2rem)] sm:h-[74dvh] sm:w-[410px]'
             }`}
           >
             {/* Ambient Top Glow */}
@@ -509,13 +509,13 @@ export default function TamilAiChatbot({ isOpen: controlledOpen, onOpenChange })
                   onKeyDown={handleKeyDown}
                   placeholder="Ask TAMIL AI anything..."
                   aria-label="Ask TAMIL AI anything"
-                  className="max-h-24 flex-1 resize-none bg-transparent py-1 text-xs leading-relaxed text-white placeholder-[#A1A1AA]/65 outline-none sm:text-[13px]"
+                  className="max-h-24 flex-1 resize-none bg-transparent py-1 text-base leading-relaxed text-white placeholder-[#A1A1AA]/65 outline-none sm:text-[13px]"
                 />
                 <button
                   type="submit"
                   disabled={!input.trim() || isStreaming}
                   aria-label="Send message to TAMIL AI"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-[#FF1744] to-[#8B5CF6] text-white shadow-[0_0_16px_rgba(255,23,68,0.35)] transition-all hover:scale-105 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-[#FF1744] to-[#8B5CF6] text-white shadow-[0_0_16px_rgba(255,23,68,0.35)] transition-all hover:scale-105 disabled:cursor-not-allowed disabled:opacity-40 sm:h-8 sm:w-8"
                 >
                   <Send className="h-3.5 w-3.5" />
                 </button>

@@ -97,10 +97,10 @@ function IllustrativeVisual({ kind }) {
 
   if (kind === 'etl-flow') {
     return (
-      <div className="flex h-24 items-center justify-between gap-2 px-1" aria-hidden="true">
+      <div className="flex h-24 items-center justify-between gap-1 sm:gap-2 px-0.5 sm:px-1" aria-hidden="true">
         {['EXTRACT', 'TRANSFORM', 'LOAD'].map((step, i) => (
-          <div key={step} className="flex items-center gap-2 flex-1">
-            <div className="flex-1 rounded-lg border border-white/15 bg-[#050505]/90 px-2 py-3 text-center font-mono text-[9px] tracking-wider text-white">
+          <div key={step} className="flex min-w-0 flex-1 items-center gap-1 sm:gap-2">
+            <div className="min-w-0 flex-1 rounded-lg border border-white/15 bg-[#050505]/90 px-1 py-2.5 text-center font-mono text-[8px] tracking-wider text-white sm:px-2 sm:py-3 sm:text-[9px]">
               <div
                 className={`mx-auto mb-1.5 h-1.5 w-1.5 rounded-full ${
                   i === 1 ? 'bg-[#8B5CF6]' : 'bg-[#FF1744]'
@@ -108,7 +108,7 @@ function IllustrativeVisual({ kind }) {
               />
               {step}
             </div>
-            {i < 2 && <span className="font-mono text-xs text-[#FF1744]">→</span>}
+            {i < 2 && <span className="shrink-0 font-mono text-[10px] text-[#FF1744] sm:text-xs">→</span>}
           </div>
         ))}
       </div>
@@ -117,19 +117,19 @@ function IllustrativeVisual({ kind }) {
 
   if (kind === 'ai-nodes') {
     return (
-      <div className="flex h-24 items-center justify-between gap-2 px-1" aria-hidden="true">
+      <div className="flex h-24 items-center justify-between gap-1 sm:gap-2 px-0.5 sm:px-1" aria-hidden="true">
         {[
           { title: 'INPUT', tone: 'border-white/15' },
           { title: 'AI MODEL', tone: 'border-[#FF1744]/60 shadow-[0_0_16px_rgba(255,23,68,0.22)]' },
           { title: 'ACTION', tone: 'border-[#8B5CF6]/60' },
         ].map((node, i) => (
-          <div key={node.title} className="flex flex-1 items-center gap-2">
+          <div key={node.title} className="flex min-w-0 flex-1 items-center gap-1 sm:gap-2">
             <div
-              className={`flex-1 rounded-lg border bg-[#050505]/90 px-2 py-3 text-center font-mono text-[9px] tracking-wider text-white ${node.tone}`}
+              className={`min-w-0 flex-1 rounded-lg border bg-[#050505]/90 px-1 py-2.5 text-center font-mono text-[8px] tracking-wider text-white sm:px-2 sm:py-3 sm:text-[9px] ${node.tone}`}
             >
               {node.title}
             </div>
-            {i < 2 && <span className="font-mono text-xs text-[#8B5CF6]">⚡</span>}
+            {i < 2 && <span className="shrink-0 font-mono text-[10px] text-[#8B5CF6] sm:text-xs">⚡</span>}
           </div>
         ))}
       </div>
@@ -179,7 +179,7 @@ export default function AnalyticsSection() {
         </div>
 
         {/* 6 Dashboard Capability Cards */}
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {ANALYTICS_CARDS.map((card, idx) => {
             const Icon = CARD_ICONS[card.id] || BrainCircuit;
             const isRed = card.accent === 'red';

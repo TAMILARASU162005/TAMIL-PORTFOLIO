@@ -167,7 +167,7 @@ export default function ContactSection() {
           subtitle="Available for Full Stack Development, AI Engineering, Python ETL, and Data Analytics opportunities. Reach out directly via email, phone, or social channels."
         />
 
-        <div className="grid gap-8 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left Column: Direct Contact Channels */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -221,7 +221,7 @@ export default function ContactSection() {
                         onClick={() => handleCopy(item.key, item.copyValue)}
                         aria-label={`Copy ${item.label}`}
                         title={`Copy ${item.label}`}
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#101014] text-[#A1A1AA] transition-colors hover:border-[#8B5CF6]/50 hover:text-white"
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#101014] text-[#A1A1AA] transition-colors hover:border-[#8B5CF6]/50 hover:text-white sm:h-8 sm:w-8"
                       >
                         {isCopied ? (
                           <Check className="h-3.5 w-3.5 text-emerald-400" />
@@ -275,7 +275,7 @@ export default function ContactSection() {
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="Your full name"
-                    className="w-full rounded-xl border border-white/10 bg-[#050505]/90 px-4 py-3 text-sm text-white placeholder-[#A1A1AA]/50 outline-none transition-colors focus:border-[#FF1744]"
+                    className="w-full rounded-xl border border-white/10 bg-[#050505]/90 px-4 py-3 text-base text-white placeholder-[#A1A1AA]/50 outline-none transition-colors focus:border-[#FF1744] sm:text-sm"
                   />
                   {errors.name && (
                     <p className="mt-1.5 flex items-center gap-1 text-xs text-[#FF1744]">
@@ -299,7 +299,7 @@ export default function ContactSection() {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="you@example.com"
-                    className="w-full rounded-xl border border-white/10 bg-[#050505]/90 px-4 py-3 text-sm text-white placeholder-[#A1A1AA]/50 outline-none transition-colors focus:border-[#FF1744]"
+                    className="w-full rounded-xl border border-white/10 bg-[#050505]/90 px-4 py-3 text-base text-white placeholder-[#A1A1AA]/50 outline-none transition-colors focus:border-[#FF1744] sm:text-sm"
                   />
                   {errors.email && (
                     <p className="mt-1.5 flex items-center gap-1 text-xs text-[#FF1744]">
@@ -324,7 +324,7 @@ export default function ContactSection() {
                   value={formData.subject}
                   onChange={handleChange}
                   placeholder="Role inquiry, project collaboration, or technical discussion"
-                  className="w-full rounded-xl border border-white/10 bg-[#050505]/90 px-4 py-3 text-sm text-white placeholder-[#A1A1AA]/50 outline-none transition-colors focus:border-[#8B5CF6]"
+                  className="w-full rounded-xl border border-white/10 bg-[#050505]/90 px-4 py-3 text-base text-white placeholder-[#A1A1AA]/50 outline-none transition-colors focus:border-[#8B5CF6] sm:text-sm"
                 />
                 {errors.subject && (
                   <p className="mt-1.5 flex items-center gap-1 text-xs text-[#FF1744]">
@@ -348,7 +348,7 @@ export default function ContactSection() {
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Share details about your opportunity or project..."
-                  className="w-full resize-y rounded-xl border border-white/10 bg-[#050505]/90 px-4 py-3 text-sm text-white placeholder-[#A1A1AA]/50 outline-none transition-colors focus:border-[#8B5CF6]"
+                  className="w-full resize-y rounded-xl border border-white/10 bg-[#050505]/90 px-4 py-3 text-base text-white placeholder-[#A1A1AA]/50 outline-none transition-colors focus:border-[#8B5CF6] sm:text-sm"
                 />
                 {errors.message && (
                   <p className="mt-1.5 flex items-center gap-1 text-xs text-[#FF1744]">
@@ -367,7 +367,7 @@ export default function ContactSection() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FF1744] to-[#8B5CF6] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(255,23,68,0.28)] transition-all hover:scale-[1.02] hover:shadow-[0_0_32px_rgba(255,23,68,0.42)] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:scale-100"
+                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FF1744] to-[#8B5CF6] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(255,23,68,0.28)] transition-all hover:scale-[1.02] hover:shadow-[0_0_32px_rgba(255,23,68,0.42)] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:scale-100 sm:w-auto"
                 >
                   {isSubmitting ? (
                     <>
@@ -387,8 +387,8 @@ export default function ContactSection() {
                 <div
                   role="status"
                   className={`mt-6 flex items-start gap-2.5 rounded-xl border p-4 text-xs leading-relaxed sm:text-sm ${submitStatus.type === 'success'
-                      ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
-                      : 'border-[#FF1744]/40 bg-[#FF1744]/10 text-white/90'
+                    ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
+                    : 'border-[#FF1744]/40 bg-[#FF1744]/10 text-white/90'
                     }`}
                 >
                   {submitStatus.type === 'success' ? (

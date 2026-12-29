@@ -20,7 +20,7 @@ export default function ExperienceSection() {
           {/* Glowing Vertical Spine */}
           <div
             aria-hidden="true"
-            className="absolute left-5 top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#FF1744] via-[#8B5CF6] to-transparent md:left-1/2 md:-translate-x-1/2"
+            className="absolute left-3.5 top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#FF1744] via-[#8B5CF6] to-transparent md:left-1/2 md:-translate-x-1/2"
           />
 
           <div className="space-y-10">
@@ -42,7 +42,7 @@ export default function ExperienceSection() {
                   {/* Animated Timeline Node */}
                   <div
                     aria-hidden="true"
-                    className={`absolute left-5 top-6 z-10 flex h-5 w-5 -translate-x-1/2 items-center justify-center rounded-full border-2 bg-[#050505] md:left-1/2 ${
+                    className={`absolute left-3.5 top-6 z-10 flex h-5 w-5 -translate-x-1/2 items-center justify-center rounded-full border-2 bg-[#050505] md:left-1/2 ${
                       isRed
                         ? 'border-[#FF1744] shadow-[0_0_16px_rgba(255,23,68,0.8)]'
                         : 'border-[#8B5CF6] shadow-[0_0_16px_rgba(139,92,246,0.8)]'
@@ -57,11 +57,11 @@ export default function ExperienceSection() {
 
                   {/* Card */}
                   <div
-                    className={`ml-12 w-auto md:ml-0 md:w-[calc(50%-2.25rem)] ${
+                    className={`ml-9 w-auto md:ml-0 md:w-[calc(50%-2.25rem)] ${
                       isLeft ? 'md:pr-0' : 'md:pl-0'
                     }`}
                   >
-                    <div className="glass-panel glass-panel-hover spotlight-card rounded-2xl p-6">
+                    <div className="glass-panel glass-panel-hover spotlight-card rounded-2xl p-4 sm:p-6">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span
                           className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] font-medium ${

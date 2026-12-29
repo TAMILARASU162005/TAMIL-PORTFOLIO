@@ -61,7 +61,7 @@ export default function CertificatesSection() {
         </div>
 
         {/* Certificate Cards Grid */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filteredCerts.map((cert, idx) => {
             const isRed = cert.accent === 'red';
 
@@ -126,7 +126,7 @@ export default function CertificatesSection() {
                 </div>
 
                 {/* Footer Action Row */}
-                <div className="mt-5 flex items-center justify-between border-t border-white/[0.08] pt-3.5">
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-3.5">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#A1A1AA]">
                     <ShieldCheck
                       className={`h-3.5 w-3.5 ${
@@ -181,7 +181,7 @@ export default function CertificatesSection() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               onClick={(e) => e.stopPropagation()}
-              className="glass-panel relative w-full max-w-3xl rounded-2xl border border-[#FF1744]/35 p-5 sm:p-6"
+              className="glass-panel relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#FF1744]/35 p-4 sm:p-6"
             >
               <button
                 type="button"

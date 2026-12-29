@@ -50,9 +50,9 @@ export default function AboutSection() {
             className="relative lg:col-span-7"
           >
             <div className="glass-panel spotlight-card rounded-2xl p-6 sm:p-8">
-              <div className="mb-4 inline-flex items-center gap-2 font-mono text-xs tracking-[0.18em] text-[#8B5CF6] uppercase">
-                <Cpu className="h-3.5 w-3.5 text-[#FF1744]" />
-                <span>ENGINEER PROFILE // COIMBATORE (SITRA AIRPORT), TAMIL NADU, INDIA</span>
+              <div className="mb-4 flex items-start gap-2 font-mono text-[10px] tracking-[0.14em] text-[#8B5CF6] uppercase sm:items-center sm:text-xs sm:tracking-[0.18em]">
+                <Cpu className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF1744] sm:mt-0" />
+                <span className="break-words">ENGINEER PROFILE // COIMBATORE (SITRA AIRPORT), TAMIL NADU, INDIA</span>
               </div>
 
               <p className="text-base leading-relaxed text-white/90 sm:text-lg">
@@ -75,7 +75,7 @@ export default function AboutSection() {
                 <h3 className="mb-4 font-mono text-xs font-semibold tracking-[0.22em] text-[#FF1744] uppercase">
                   CORE BACKGROUND &amp; FOCUS AREAS
                 </h3>
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {PROFILE.aboutDomains.map((domain, idx) => (
                     <div
                       key={domain}
@@ -93,7 +93,7 @@ export default function AboutSection() {
               </div>
 
               {/* 4 Professional Highlight Cards */}
-              <div className="mt-7 grid gap-4 sm:grid-cols-2">
+              <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {PROFILE.aboutHighlights.map((item, idx) => {
                   const Icon = HIGHLIGHT_ICONS[item.icon] || Layers;
                   const isRed = item.accent === 'red';

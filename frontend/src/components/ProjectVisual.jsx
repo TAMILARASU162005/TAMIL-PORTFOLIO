@@ -55,7 +55,7 @@ function CareSeatVisual() {
       <div className="my-3 flex flex-col items-center">
         <div className="mb-3 h-1.5 w-3/4 rounded-full bg-gradient-to-r from-transparent via-[#FF1744] to-transparent shadow-[0_0_18px_rgba(255,23,68,0.7)]" />
         <div
-          className="grid grid-cols-12 gap-1 sm:gap-1.5"
+          className="grid grid-cols-12 gap-[3px] sm:gap-1.5"
           style={{ transform: 'perspective(420px) rotateX(18deg)' }}
         >
           {ROWS.map((row, rIdx) =>
@@ -68,7 +68,7 @@ function CareSeatVisual() {
                   aria-label={`Seat ${id}`}
                   onMouseEnter={() => setHoveredSeat(id)}
                   onFocus={() => setHoveredSeat(id)}
-                  className={`h-2.5 w-2.5 rounded-[2px] transition-transform duration-150 hover:scale-125 sm:h-3 sm:w-3 ${getSeatTone(
+                  className={`h-2 w-2 rounded-[2px] transition-transform duration-150 hover:scale-125 sm:h-3 sm:w-3 ${getSeatTone(
                     rIdx,
                     cIdx
                   )}`}
@@ -127,13 +127,13 @@ function NimmiVisual() {
                   : 'border-white/[0.07] bg-[#101014]/80 text-[#A1A1AA] hover:border-white/20'
               }`}
             >
-              <div className="flex items-center gap-2.5">
+              <div className="flex min-w-0 items-center gap-2">
                 <StageIcon
-                  className={`h-3.5 w-3.5 ${isActive ? 'text-[#FF1744]' : 'text-white/40'}`}
+                  className={`h-3.5 w-3.5 shrink-0 ${isActive ? 'text-[#FF1744]' : 'text-white/40'}`}
                 />
-                <span className="text-xs font-semibold">{stage.label}</span>
+                <span className="truncate text-xs font-semibold">{stage.label}</span>
               </div>
-              <span className="font-mono text-[10px] text-[#A1A1AA]">{stage.code}</span>
+              <span className="shrink-0 pl-2 font-mono text-[9px] text-[#A1A1AA] sm:text-[10px]">{stage.code}</span>
             </button>
           );
         })}

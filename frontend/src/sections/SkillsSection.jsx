@@ -50,7 +50,7 @@ export default function SkillsSection() {
           <button
             type="button"
             onClick={() => setSelectedCategory('all')}
-            className={`rounded-lg border px-3.5 py-2 font-mono text-xs tracking-wider uppercase transition-all ${
+            className={`min-h-[40px] rounded-lg border px-3.5 py-2.5 font-mono text-xs tracking-wider uppercase transition-all sm:py-2 ${
               selectedCategory === 'all'
                 ? 'border-[#FF1744] bg-gradient-to-r from-[#FF1744]/20 to-[#8B5CF6]/20 text-white shadow-[0_0_20px_rgba(255,23,68,0.2)]'
                 : 'border-white/10 bg-[#101014]/80 text-[#A1A1AA] hover:border-white/25 hover:text-white'
@@ -66,7 +66,7 @@ export default function SkillsSection() {
                 key={category.id}
                 type="button"
                 onClick={() => setSelectedCategory(category.id)}
-                className={`rounded-lg border px-3.5 py-2 font-mono text-xs tracking-wider uppercase transition-all ${
+                className={`min-h-[40px] rounded-lg border px-3.5 py-2.5 font-mono text-xs tracking-wider uppercase transition-all sm:py-2 ${
                   isSelected
                     ? 'border-[#FF1744] bg-[#FF1744]/15 text-white shadow-[0_0_18px_rgba(255,23,68,0.22)]'
                     : 'border-white/10 bg-[#101014]/80 text-[#A1A1AA] hover:border-white/25 hover:text-white'
@@ -102,7 +102,7 @@ export default function SkillsSection() {
         </div>
 
         {/* Interactive Skills Grid */}
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {visibleCategories.map((category, idx) => {
             const Icon = CATEGORY_ICONS[category.icon] || Code2;
             const isRed = category.accent === 'red';
@@ -115,7 +115,7 @@ export default function SkillsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.45, delay: idx * 0.04 }}
-                className="glass-panel glass-panel-hover spotlight-card group relative overflow-hidden rounded-2xl p-6"
+                className="glass-panel glass-panel-hover spotlight-card group relative overflow-hidden rounded-2xl p-5 sm:p-6"
               >
                 {/* Header */}
                 <div className="flex items-start justify-between gap-4">

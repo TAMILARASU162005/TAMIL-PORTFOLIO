@@ -20,7 +20,7 @@ export default function ProjectsSection() {
           subtitle="Production-oriented applications and analytical platforms combining interactive frontend visualizations, AI diagnostics, and data engineering."
         />
 
-        <div className="grid gap-8 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
           {PROJECTS.map((project, idx) => {
             const isRed = project.accent === 'red';
             return (
@@ -34,7 +34,7 @@ export default function ProjectsSection() {
               >
                 <div>
                   {/* Interactive Custom Visual Preview */}
-                  <div className="h-56 w-full">
+                  <div className="min-h-[14rem] w-full sm:h-56">
                     <ProjectVisual visualType={project.visualType} />
                   </div>
 
@@ -94,13 +94,13 @@ export default function ProjectsSection() {
                     ))}
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {project.liveDemo ? (
                       <a
                         href={project.liveDemo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FF1744] to-[#8B5CF6] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_0_18px_rgba(255,23,68,0.28)] transition-all hover:scale-[1.02] hover:shadow-[0_0_24px_rgba(255,23,68,0.42)]"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FF1744] to-[#8B5CF6] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_0_18px_rgba(255,23,68,0.28)] transition-all hover:scale-[1.02] hover:shadow-[0_0_24px_rgba(255,23,68,0.42)]"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
                         <span>Live Demo</span>
@@ -109,7 +109,7 @@ export default function ProjectsSection() {
                       <button
                         type="button"
                         onClick={() => setPreviewProject(project)}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FF1744] to-[#8B5CF6] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_0_18px_rgba(255,23,68,0.28)] transition-all hover:scale-[1.02] hover:shadow-[0_0_24px_rgba(255,23,68,0.42)]"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FF1744] to-[#8B5CF6] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_0_18px_rgba(255,23,68,0.28)] transition-all hover:scale-[1.02] hover:shadow-[0_0_24px_rgba(255,23,68,0.42)]"
                       >
                         <Eye className="h-3.5 w-3.5" />
                         <span>Interactive Preview</span>
@@ -121,7 +121,7 @@ export default function ProjectsSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       title="View Tamilarasu S on GitHub"
-                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#101014] px-4 py-2.5 text-xs font-semibold text-white transition-all hover:border-[#FF1744]/55 hover:bg-[#FF1744]/10"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#101014] px-4 py-2.5 text-xs font-semibold text-white transition-all hover:border-[#FF1744]/55 hover:bg-[#FF1744]/10"
                     >
                       <Github className="h-3.5 w-3.5" />
                       <span>GitHub Profile</span>

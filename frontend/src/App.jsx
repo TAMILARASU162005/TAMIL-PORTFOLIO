@@ -15,6 +15,7 @@ import AnalyticsSection from './sections/AnalyticsSection';
 import CertificatesSection from './sections/CertificatesSection';
 import ContactSection from './sections/ContactSection';
 import Footer from './components/Footer';
+import MobileBottomNav from './components/MobileBottomNav';
 
 export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -47,7 +48,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#050505] text-white cyber-grid-bg">
+    <div className="relative min-h-screen w-full overflow-x-hidden bg-[#050505] pb-20 text-white cyber-grid-bg md:pb-0">
       <Preloader />
       <ParticleBackground />
       <HudScrollRail />
@@ -77,6 +78,7 @@ export default function App() {
       />
       <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
       <TamilAiChatbot isOpen={chatOpen} onOpenChange={setChatOpen} />
+      <MobileBottomNav />
     </div>
   );
 }
