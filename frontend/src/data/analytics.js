@@ -54,7 +54,7 @@ export const ANALYTICS_CARDS = [
     subtitle: 'Prompt Engineering & Automated Diagnostics',
     accent: 'red',
     description:
-      'Integrating intelligent diagnostic engines and structured AI prompts into full-stack web applications like ServiceSnap AI to streamline operational workflows.',
+      'Integrating intelligent diagnostic engines and structured AI prompts into full-stack web applications to streamline operational workflows.',
     tags: ['AI Diagnostics', 'Prompt Engineering', 'Streamlit', 'React'],
     visualKind: 'ai-nodes',
     illustrativeCaption: 'Illustrative Sample Visual — Representative AI Inference Workflow',

@@ -9,7 +9,7 @@ export default function Footer() {
   const links = [
     { label: 'LinkedIn', href: PROFILE.contact.linkedin, icon: Linkedin, external: true },
     { label: 'GitHub', href: PROFILE.contact.github, icon: Github, external: true },
-    { label: 'Email', href: `mailto:${PROFILE.contact.email}`, icon: Mail, external: false },
+    { label: 'Email', href: PROFILE.contact.emailHref, icon: Mail, external: false },
     { label: 'Phone', href: PROFILE.contact.phoneHref, icon: Phone, external: false },
   ];
 

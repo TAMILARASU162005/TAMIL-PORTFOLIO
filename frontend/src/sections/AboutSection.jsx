@@ -52,7 +52,7 @@ export default function AboutSection() {
             <div className="glass-panel spotlight-card rounded-2xl p-6 sm:p-8">
               <div className="mb-4 inline-flex items-center gap-2 font-mono text-xs tracking-[0.18em] text-[#8B5CF6] uppercase">
                 <Cpu className="h-3.5 w-3.5 text-[#FF1744]" />
-                <span>ENGINEER PROFILE // SALEM, TAMIL NADU, INDIA</span>
+                <span>ENGINEER PROFILE // COIMBATORE (SITRA AIRPORT), TAMIL NADU, INDIA</span>
               </div>
 
               <p className="text-base leading-relaxed text-white/90 sm:text-lg">

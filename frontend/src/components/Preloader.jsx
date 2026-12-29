@@ -153,8 +153,7 @@ export default function Preloader() {
               className="relative z-20 flex flex-col items-center px-4 text-center"
             >
               <div className="mb-3 font-mono text-[9px] font-medium tracking-[0.34em] text-white/85 uppercase sm:text-[11px] sm:tracking-[0.44em]">
-                FULL STACK <span className="text-[#FF1744]">|</span> AI DEVELOPER{' '}
-                <span className="text-[#FF1744]">|</span> DATA SCIENTIST
+                FULL STACK DEVELOPER <span className="text-[#FF1744]">|</span> AI DEVELOPER
               </div>
 
               <div className="font-display text-2xl font-semibold tracking-[0.3em] text-white uppercase drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)] sm:text-4xl sm:tracking-[0.44em] md:text-5xl">
@@ -178,7 +177,7 @@ export default function Preloader() {
           <div className="relative z-20 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="font-mono text-[9px] leading-relaxed tracking-[0.16em] text-[#8B5CF6]/70 uppercase sm:text-[10px]">
               <div>INCOMING DATA //</div>
-              <div>SALEM, TAMIL NADU, INDIA</div>
+              <div>COIMBATORE (SITRA AIRPORT), TAMIL NADU, INDIA</div>
               <div>TAMILARASU S • B.TECH AI &amp; DS</div>
             </div>
 

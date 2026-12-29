@@ -36,7 +36,7 @@ export default function HeroSection({ onOpenResume }) {
     },
     {
       label: 'Email',
-      href: `mailto:${PROFILE.contact.email}`,
+      href: PROFILE.contact.emailHref,
       icon: Mail,
       external: false,
     },

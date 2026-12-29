@@ -18,9 +18,9 @@ const FEATURED_CARDS = [
     accent: 'red',
   },
   {
-    title: 'ScreenSense 3D',
-    subtitle: '3D Cinema BI Platform',
-    prompt: 'Explain ScreenSense 3D.',
+    title: 'CareSeat AI',
+    subtitle: 'Smart Cinema Seat Platform',
+    prompt: 'Explain CareSeat AI.',
     icon: Layers,
     accent: 'purple',
   },

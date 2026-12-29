@@ -2,8 +2,8 @@ export const PROFILE = {
   name: 'Tamilarasu S',
   displayName: 'TAMILARASU S',
   title: 'Full Stack Developer | AI Developer',
-  roles: ['Full Stack Developer', 'AI Developer', 'Creative Problem Solver'],
-  location: 'Salem, Tamil Nadu, India',
+  roles: ['Full Stack Developer', 'AI Developer'],
+  location: 'Coimbatore (Sitra Airport), Tamil Nadu, India',
   degree: 'B.Tech in Artificial Intelligence and Data Science (2026)',
   summary:
     'Full Stack Developer with a B.Tech in Artificial Intelligence and Data Science (2026), internship experience in REST API integration, ETL pipelines, frontend development, AI-enabled applications, and Power BI dashboards.',
@@ -11,13 +11,14 @@ export const PROFILE = {
     'Building modern web applications, intelligent AI solutions, and data-driven digital experiences.',
   contact: {
     email: 'tamilarasut58@gmail.com',
+    emailHref: 'mailto:tamilarasut58@gmail.com?subject=Hiring%20Inquiry%20from%20Portfolio',
     phone: '+91 7603930301',
     phoneHref: 'tel:+917603930301',
-    linkedin: 'https://linkedin.com/in/tamil-arasu-s-64291226b',
+    linkedin: 'https://www.linkedin.com/in/tamil-arasu-s-64291226b',
     github: 'https://github.com/TAMILARASU162005',
   },
-  resumePath: '/Tamilarasu_S_Resume.pdf',
-  resumeFileName: 'Tamilarasu_S_Resume.pdf',
+  resumePath: '/tamilarasu_s_resume.pdf',
+  resumeFileName: 'tamilarasu_s_resume.pdf',
   aboutHighlights: [
     {
       id: 'degree',

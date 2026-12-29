@@ -1,26 +1,23 @@
 import { useState } from 'react';
-import { Activity, Cpu, Layers, Radio, Zap } from 'lucide-react';
+import { Bell, Image, Radio, Activity, Database, RefreshCw } from 'lucide-react';
 
-const ROWS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+const ROWS = ['A', 'B', 'C', 'D', 'E', 'F'];
 const COLS = Array.from({ length: 12 }, (_, idx) => idx + 1);
 
-function ScreenSenseVisual() {
-  const [portalMode, setPortalMode] = useState('heatmap');
-  const [hoveredSeat, setHoveredSeat] = useState('D-06');
+function CareSeatVisual() {
+  const [viewMode, setViewMode] = useState('layout');
+  const [hoveredSeat, setHoveredSeat] = useState('C-06');
 
   const getSeatTone = (rIdx, cIdx) => {
     const score = (rIdx * 7 + cIdx * 11) % 10;
-    if (portalMode === 'elasticity') {
-      if (rIdx >= 2 && rIdx <= 5 && cIdx >= 3 && cIdx <= 8) {
-        return 'bg-[#FF1744] shadow-[0_0_8px_rgba(255,23,68,0.6)]';
-      }
-      if (rIdx >= 1 && rIdx <= 6) {
-        return 'bg-[#8B5CF6]/75';
-      }
-      return 'bg-white/20';
+    if (viewMode === 'sync') {
+      return score > 2 ? 'bg-[#8B5CF6] shadow-[0_0_6px_rgba(139,92,246,0.55)]' : 'bg-[#FF1744]/70';
     }
-    if (portalMode === 'forecast') {
-      return score > 2 ? 'bg-[#8B5CF6] shadow-[0_0_6px_rgba(139,92,246,0.55)]' : 'bg-[#FF1744]/65';
+    if (viewMode === 'redirect') {
+      if (rIdx >= 1 && rIdx <= 4 && cIdx >= 3 && cIdx <= 8) {
+        return 'bg-[#FF1744] shadow-[0_0_8px_rgba(255,23,68,0.65)]';
+      }
+      return 'bg-white/15';
     }
     if (score >= 7) return 'bg-[#FF1744] shadow-[0_0_8px_rgba(255,23,68,0.65)]';
     if (score >= 4) return 'bg-[#8B5CF6]/80';
@@ -29,23 +26,22 @@ function ScreenSenseVisual() {
 
   return (
     <div className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#07070b] p-4">
-      {/* Top 3-Portal Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-mono text-[10px] tracking-[0.18em] text-[#FF1744] uppercase">
-          3D AUDITORIUM // 96 SEATS
+          COIMBATORE MULTIPLEX // SEATS
         </span>
         <div className="flex items-center gap-1 rounded-md border border-white/10 bg-[#101014] p-0.5">
           {[
-            { id: 'heatmap', label: 'Occupancy' },
-            { id: 'elasticity', label: 'Elasticity' },
-            { id: 'forecast', label: 'Forecast' },
+            { id: 'layout', label: 'Layout' },
+            { id: 'sync', label: 'Sync' },
+            { id: 'redirect', label: 'Book' },
           ].map((tab) => (
             <button
               key={tab.id}
               type="button"
-              onClick={() => setPortalMode(tab.id)}
+              onClick={() => setViewMode(tab.id)}
               className={`rounded px-2 py-0.5 font-mono text-[9px] uppercase transition-colors ${
-                portalMode === tab.id
+                viewMode === tab.id
                   ? 'bg-[#FF1744] text-white'
                   : 'text-[#A1A1AA] hover:text-white'
               }`}
@@ -56,7 +52,6 @@ function ScreenSenseVisual() {
         </div>
       </div>
 
-      {/* Curved Screen Arc + 96-Seat Perspective Matrix */}
       <div className="my-3 flex flex-col items-center">
         <div className="mb-3 h-1.5 w-3/4 rounded-full bg-gradient-to-r from-transparent via-[#FF1744] to-transparent shadow-[0_0_18px_rgba(255,23,68,0.7)]" />
         <div
@@ -84,42 +79,43 @@ function ScreenSenseVisual() {
         </div>
       </div>
 
-      {/* Bottom Telemetry Strip */}
       <div className="flex items-center justify-between border-t border-white/[0.08] pt-2.5 font-mono text-[10px] text-[#A1A1AA]">
-        <span>
+        <span className="inline-flex items-center gap-1.5">
+          <RefreshCw className="h-3 w-3 text-[#FF1744]" />
           SEAT <span className="text-white">{hoveredSeat}</span>
         </span>
-        <span className="text-[#8B5CF6]">3 PORTALS ACTIVE</span>
+        <span className="text-[#8B5CF6]">BOOKMYSHOW REDIRECT</span>
       </div>
     </div>
   );
 }
 
-function ServiceSnapVisual() {
+function NimmiVisual() {
   const [activeStage, setActiveStage] = useState(1);
 
   const stages = [
-    { label: 'Ticket Submitted', code: 'POST /api/tickets' },
-    { label: 'AI Diagnostics', code: 'NLP + Triage Engine' },
-    { label: 'Live Status Sync', code: 'Async REST Stream' },
+    { label: 'Photo Memories', code: 'Auto-Scroll Feed', icon: Image },
+    { label: 'Reminder Alert', code: 'Web Push API', icon: Bell },
+    { label: 'Cloud Keep-Alive', code: 'UptimeRobot', icon: Activity },
   ];
 
   return (
     <div className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#07070b] p-4">
       <div className="flex items-center justify-between">
         <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.16em] text-[#8B5CF6] uppercase">
-          <Cpu className="h-3.5 w-3.5 text-[#FF1744]" />
-          SERVICESNAP AI PIPELINE
+          <Bell className="h-3.5 w-3.5 text-[#FF1744]" />
+          NIMMI&apos;S PAGE // PWA
         </span>
         <span className="inline-flex items-center gap-1 rounded-full border border-[#8B5CF6]/40 bg-[#8B5CF6]/10 px-2 py-0.5 font-mono text-[9px] text-white">
           <Radio className="h-2.5 w-2.5 animate-pulse text-[#FF1744]" />
-          ASYNC REST
+          WEB PUSH
         </span>
       </div>
 
       <div className="my-3 space-y-2">
         {stages.map((stage, idx) => {
           const isActive = idx === activeStage;
+          const StageIcon = stage.icon;
           return (
             <button
               key={stage.label}
@@ -132,10 +128,8 @@ function ServiceSnapVisual() {
               }`}
             >
               <div className="flex items-center gap-2.5">
-                <span
-                  className={`h-2 w-2 rounded-full ${
-                    isActive ? 'bg-[#FF1744] shadow-[0_0_8px_#FF1744]' : 'bg-white/25'
-                  }`}
+                <StageIcon
+                  className={`h-3.5 w-3.5 ${isActive ? 'text-[#FF1744]' : 'text-white/40'}`}
                 />
                 <span className="text-xs font-semibold">{stage.label}</span>
               </div>
@@ -147,64 +141,16 @@ function ServiceSnapVisual() {
 
       <div className="flex items-center justify-between border-t border-white/[0.08] pt-2.5 font-mono text-[10px] text-[#A1A1AA]">
         <span className="inline-flex items-center gap-1">
-          <Zap className="h-3 w-3 text-[#FF1744]" />
-          SECURE SUBMISSION
+          <Database className="h-3 w-3 text-[#8B5CF6]" />
+          SUPABASE STORAGE
         </span>
-        <span className="text-white/80">STATUS: LIVE UPDATES</span>
-      </div>
-    </div>
-  );
-}
-
-function EvAnalyticsVisual() {
-  const bars = [
-    { label: 'BEV', height: '78%', color: 'from-[#FF1744] to-[#FF4569]' },
-    { label: 'PHEV', height: '52%', color: 'from-[#8B5CF6] to-[#A78BFA]' },
-    { label: 'REG-A', height: '66%', color: 'from-[#FF1744] to-[#8B5CF6]' },
-    { label: 'REG-B', height: '44%', color: 'from-[#8B5CF6] to-[#FF1744]' },
-    { label: 'YOY', height: '86%', color: 'from-[#FF1744] to-[#FF4569]' },
-  ];
-
-  return (
-    <div className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#07070b] p-4">
-      <div className="flex items-center justify-between">
-        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.16em] text-[#FF1744] uppercase">
-          <Activity className="h-3.5 w-3.5" />
-          POWER BI // EV ANALYTICS
-        </span>
-        <span className="rounded border border-white/10 bg-[#101014] px-2 py-0.5 font-mono text-[9px] text-[#A1A1AA]">
-          ILLUSTRATIVE LAYOUT
-        </span>
-      </div>
-
-      {/* Illustrative Multi-Bar Chart */}
-      <div className="my-3 flex h-28 items-end justify-between gap-2.5 rounded-lg border border-white/[0.06] bg-[#101014]/70 px-4 py-3">
-        {bars.map((bar) => (
-          <div key={bar.label} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
-            <div className="flex w-full flex-1 items-end">
-              <div
-                className={`w-full rounded-t-md bg-gradient-to-t ${bar.color} opacity-90 transition-all duration-300`}
-                style={{ height: bar.height }}
-              />
-            </div>
-            <span className="font-mono text-[9px] text-[#A1A1AA]">{bar.label}</span>
-          </div>
-        ))}
-      </div>
-
-      <div className="flex items-center justify-between border-t border-white/[0.08] pt-2.5 font-mono text-[10px] text-[#A1A1AA]">
-        <span className="inline-flex items-center gap-1">
-          <Layers className="h-3 w-3 text-[#8B5CF6]" />
-          PANDAS ETL CLEANED
-        </span>
-        <span className="text-white/80">REGIONAL &amp; CATEGORY</span>
+        <span className="text-white/80">STATUS: CONTINUOUS UPTIME</span>
       </div>
     </div>
   );
 }
 
 export default function ProjectVisual({ visualType }) {
-  if (visualType === 'screensense') return <ScreenSenseVisual />;
-  if (visualType === 'servicesnap') return <ServiceSnapVisual />;
-  return <EvAnalyticsVisual />;
+  if (visualType === 'careseat') return <CareSeatVisual />;
+  return <NimmiVisual />;
 }

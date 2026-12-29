@@ -10,10 +10,13 @@ import {
   Copy,
   Check,
   AlertCircle,
-  ExternalLink,
+  CheckCircle2,
+  Loader2,
 } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import SectionHeader from '../components/SectionHeader';
+
+const WEB3FORMS_ACCESS_KEY = '21948bfa-4a88-403e-a0b9-0322e4324fe7';
 
 const INITIAL_FORM = {
   name: '',
@@ -26,7 +29,8 @@ export default function ContactSection() {
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
   const [copiedKey, setCopiedKey] = useState('');
-  const [preparedMailto, setPreparedMailto] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null);
 
   const validate = () => {
     const nextErrors = {};
@@ -36,7 +40,6 @@ export default function ContactSection() {
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
       nextErrors.email = 'Please enter a valid email address.';
     }
-    if (!formData.subject.trim()) nextErrors.subject = 'Please enter a subject.';
     if (formData.message.trim().length < 10) {
       nextErrors.message = 'Please enter a message of at least 10 characters.';
     }
@@ -50,6 +53,9 @@ export default function ContactSection() {
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
+    if (submitStatus) {
+      setSubmitStatus(null);
+    }
   };
 
   const handleCopy = async (key, text) => {
@@ -62,17 +68,53 @@ export default function ContactSection() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (!validate() || isSubmitting) return;
 
-    const subject = encodeURIComponent(`[Portfolio] ${formData.subject.trim()}`);
-    const plainBody = `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\nSubject: ${formData.subject.trim()}\n\n${formData.message.trim()}`;
-    const body = encodeURIComponent(plainBody);
-    const mailtoUrl = `mailto:${PROFILE.contact.email}?subject=${subject}&body=${body}`;
+    setIsSubmitting(true);
+    setSubmitStatus(null);
 
-    setPreparedMailto({ url: mailtoUrl, plainText: plainBody });
-    window.location.href = mailtoUrl;
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          subject: formData.subject.trim() || 'New Portfolio Inquiry',
+          message: formData.message.trim(),
+        }),
+      });
+
+      const data = await response.json().catch(() => null);
+
+      if (response.ok && data?.success) {
+        setSubmitStatus({
+          type: 'success',
+          message: 'Message sent successfully! I will get back to you soon.',
+        });
+        setFormData(INITIAL_FORM);
+      } else {
+        setSubmitStatus({
+          type: 'error',
+          message:
+            data?.message ||
+            'Failed to send message. Please try again or email me directly.',
+        });
+      }
+    } catch {
+      setSubmitStatus({
+        type: 'error',
+        message: 'Network error while sending message. Please try again or email me directly.',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const contactItems = [
@@ -80,7 +122,7 @@ export default function ContactSection() {
       key: 'email',
       label: 'Email',
       value: PROFILE.contact.email,
-      href: `mailto:${PROFILE.contact.email}`,
+      href: PROFILE.contact.emailHref,
       icon: Mail,
       copyValue: PROFILE.contact.email,
       external: false,
@@ -194,7 +236,7 @@ export default function ContactSection() {
             </div>
           </motion.div>
 
-          {/* Right Column: Validated Contact Form (No fake server delivery claims) */}
+          {/* Right Column: Validated Contact Form (Web3Forms API) */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -207,12 +249,14 @@ export default function ContactSection() {
               noValidate
               className="glass-panel rounded-2xl p-6 sm:p-8"
             >
+              <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+
               <div className="mb-6 flex items-center justify-between">
                 <span className="font-mono text-xs tracking-[0.2em] text-white uppercase">
                   COMPOSE MESSAGE
                 </span>
                 <span className="font-mono text-[10px] text-[#A1A1AA]">
-                  DIRECT EMAIL DISPATCH
+                  DIRECT INQUIRY FORM
                 </span>
               </div>
 
@@ -316,53 +360,57 @@ export default function ContactSection() {
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                 <p className="text-xs text-[#A1A1AA]">
-                  Validates inputs and opens your default email client addressed to{' '}
+                  Messages are delivered directly to{' '}
                   <span className="text-white">{PROFILE.contact.email}</span>.
                 </p>
 
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FF1744] to-[#8B5CF6] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(255,23,68,0.28)] transition-all hover:scale-[1.02] hover:shadow-[0_0_32px_rgba(255,23,68,0.42)]"
+                  disabled={isSubmitting}
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FF1744] to-[#8B5CF6] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(255,23,68,0.28)] transition-all hover:scale-[1.02] hover:shadow-[0_0_32px_rgba(255,23,68,0.42)] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:scale-100"
                 >
-                  <Send className="h-4 w-4" />
-                  <span>Send Message</span>
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-4 w-4" />
+                      <span>Send Message</span>
+                    </>
+                  )}
                 </button>
               </div>
 
-              {/* Honest Mailto Dispatch Helper (never pretends a backend sent it) */}
-              {preparedMailto && (
-                <div className="mt-6 rounded-xl border border-[#8B5CF6]/40 bg-[#8B5CF6]/10 p-4">
-                  <p className="text-xs leading-relaxed text-white/90 sm:text-sm">
-                    Your draft has been prepared for your email app (this static
-                    portfolio does not run a server mailer). If your email client did not
-                    open automatically, use the direct actions below:
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-3">
-                    <a
-                      href={preparedMailto.url}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#FF1744] px-3.5 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
-                    >
-                      <ExternalLink className="h-3.5 w-3.5" />
-                      <span>Open Email Client</span>
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => handleCopy('draft', preparedMailto.plainText)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#101014] px-3.5 py-2 text-xs font-semibold text-white hover:border-[#8B5CF6]"
-                    >
-                      {copiedKey === 'draft' ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-emerald-400" />
-                          <span>Copied Message</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" />
-                          <span>Copy Formatted Message</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
+              {submitStatus && (
+                <div
+                  role="status"
+                  className={`mt-6 flex items-start gap-2.5 rounded-xl border p-4 text-xs leading-relaxed sm:text-sm ${submitStatus.type === 'success'
+                      ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
+                      : 'border-[#FF1744]/40 bg-[#FF1744]/10 text-white/90'
+                    }`}
+                >
+                  {submitStatus.type === 'success' ? (
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                  ) : (
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#FF1744]" />
+                  )}
+                  <span>
+                    {submitStatus.message}
+                    {submitStatus.type === 'error' && (
+                      <>
+                        {' '}
+                        <a
+                          href={PROFILE.contact.emailHref}
+                          className="underline hover:text-[#FF1744]"
+                        >
+                          Email directly
+                        </a>
+                        .
+                      </>
+                    )}
+                  </span>
                 </div>
               )}
             </form>
