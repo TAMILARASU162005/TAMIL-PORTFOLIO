@@ -8,7 +8,8 @@ const SECTIONS = [
   { id: 'projects', code: '05', label: 'Projects' },
   { id: 'analytics', code: '06', label: 'Analytics' },
   { id: 'certificates', code: '07', label: 'Certificates' },
-  { id: 'contact', code: '08', label: 'Contact' },
+  { id: 'notes', code: '08', label: 'Notes' },
+  { id: 'contact', code: '09', label: 'Contact' },
 ];
 
 export default function HudScrollRail() {

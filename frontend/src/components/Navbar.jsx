@@ -10,7 +10,8 @@ const NAV_ITEMS = [
   { label: 'Projects', href: '#projects', code: '05' },
   { label: 'AI & Analytics', href: '#analytics', code: '06' },
   { label: 'Certificates', href: '#certificates', code: '07' },
-  { label: 'Contact', href: '#contact', code: '08' },
+  { label: 'Notes', href: '#notes', code: '08' },
+  { label: 'Contact', href: '#contact', code: '09' },
 ];
 
 export default function Navbar({ onOpenPalette, onOpenResume }) {
@@ -22,7 +23,7 @@ export default function Navbar({ onOpenPalette, onOpenResume }) {
     const onScroll = () => {
       setScrolled(window.scrollY > 36);
 
-      const sections = ['hero', 'about', 'skills', 'experience', 'projects', 'analytics', 'certificates', 'contact'];
+      const sections = ['hero', 'about', 'skills', 'experience', 'projects', 'analytics', 'certificates', 'notes', 'contact'];
       const offset = window.scrollY + 140;
       for (let i = sections.length - 1; i >= 0; i -= 1) {
         const el = document.getElementById(sections[i]);
@@ -99,7 +100,7 @@ export default function Navbar({ onOpenPalette, onOpenResume }) {
                     className="absolute inset-0 rounded-full border border-[#FF1744]/40 bg-gradient-to-r from-[#FF1744]/20 to-[#8B5CF6]/20"
                   />
                 )}
-                <span className="relative z-10 flex items-center gap-1.5">
+                <span className="relative z-10 flex items-center gap-1.5 whitespace-nowrap">
                   <span className="font-mono text-[10px] text-[#FF1744]">{item.code}</span>
                   {item.label}
                 </span>

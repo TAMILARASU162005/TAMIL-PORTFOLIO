@@ -26,15 +26,28 @@ export default function ProjectsSection() {
             return (
               <motion.article
                 key={project.id}
+                role="button"
+                tabIndex={0}
+                onClick={() => setPreviewProject(project)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setPreviewProject(project);
+                  }
+                }}
+                aria-label={`Open case study for ${project.title}`}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-70px' }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="glass-panel glass-panel-hover spotlight-card flex flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6"
+                className="glass-panel glass-panel-hover spotlight-card flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6 focus:outline-none focus:ring-2 focus:ring-[#FF1744]/60"
               >
                 <div>
                   {/* Interactive Custom Visual Preview */}
-                  <div className="min-h-[14rem] w-full sm:h-56">
+                  <div
+                    className="min-h-[14rem] w-full sm:h-56"
+                    onClick={(e) => e.stopPropagation()}
+                  >
                     <ProjectVisual visualType={project.visualType} />
                   </div>
 
@@ -94,7 +107,17 @@ export default function ProjectsSection() {
                     ))}
                   </div>
 
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="mb-3 flex items-center justify-between font-mono text-[10px] text-[#A1A1AA]">
+                    <span className="inline-flex items-center gap-1.5 text-[#8B5CF6]">
+                      <Eye className="h-3 w-3" />
+                      <span>Click card for full case study</span>
+                    </span>
+                  </div>
+
+                  <div
+                    className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+                    onClick={(e) => e.stopPropagation()}
+                  >
                     {project.liveDemo ? (
                       <a
                         href={project.liveDemo}

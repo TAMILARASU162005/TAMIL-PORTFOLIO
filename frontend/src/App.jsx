@@ -11,8 +11,10 @@ import AboutSection from './sections/AboutSection';
 import SkillsSection from './sections/SkillsSection';
 import ExperienceSection from './sections/ExperienceSection';
 import ProjectsSection from './sections/ProjectsSection';
+import GitHubStatsSection from './sections/GitHubStatsSection';
 import AnalyticsSection from './sections/AnalyticsSection';
 import CertificatesSection from './sections/CertificatesSection';
+import TechnicalNotesSection from './sections/TechnicalNotesSection';
 import ContactSection from './sections/ContactSection';
 import Footer from './components/Footer';
 import MobileBottomNav from './components/MobileBottomNav';
@@ -63,8 +65,10 @@ export default function App() {
         <SkillsSection />
         <ExperienceSection />
         <ProjectsSection />
+        <GitHubStatsSection />
         <AnalyticsSection />
         <CertificatesSection />
+        <TechnicalNotesSection />
         <ContactSection />
       </main>
 
